@@ -18,7 +18,7 @@ permissions: read-all
 jobs:
   scorecard-analysis:
     name: Scorecards analysis
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       # Needed to upload the results to code-scanning dashboard.
       security-events: write

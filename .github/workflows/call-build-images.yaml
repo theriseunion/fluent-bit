@@ -54,7 +54,7 @@ jobs:
     name: Extract any supporting metadata
     outputs:
       major-version: ${{ steps.determine-major-version.outputs.replaced }}
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     permissions:
       contents: read
@@ -95,7 +95,7 @@ jobs:
           - debug
     name: ${{ matrix.platform }}/${{ matrix.target }} container image build
     # Use GitHub Actions ARM hosted runners
-    runs-on: ${{ (contains(matrix.platform, 'arm') && 'ubuntu-22.04-arm') || 'ubuntu-latest' }}
+    runs-on: ${{ (contains(matrix.platform, 'arm') && 'ubuntu-22.04-arm') || 'lite' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -155,7 +155,7 @@ jobs:
       contents: read
       packages: write
     name: Upload multi-arch container image manifests
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - call-build-images-meta
       - call-build-single-arch-container-images
@@ -219,7 +219,7 @@ jobs:
       contents: read
       packages: write
     name: Upload debug multi-arch container image manifests
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - call-build-images-meta
       - call-build-single-arch-container-images
@@ -269,7 +269,7 @@ jobs:
     needs:
       - call-build-images-meta
       - call-build-container-image-manifests
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     permissions:
       contents: read
@@ -317,7 +317,7 @@ jobs:
       - call-build-images-meta
       - call-build-container-image-manifests
     name: Trivy + Dockle image scan
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     permissions:
       contents: read
@@ -360,7 +360,7 @@ jobs:
       # This is used to complete the identity challenge
       # with sigstore/fulcio when running outside of PRs.
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     steps:
       - name: Install cosign

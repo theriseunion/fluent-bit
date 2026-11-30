@@ -196,7 +196,7 @@ jobs:
           FLB_OPT: ${{ matrix.flb_option }}
 
   run-aarch64-unit-tests:
-    runs-on: ${{(github.repository == 'fluent/fluent-bit') && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    runs-on: ${{(github.repository == 'fluent/fluent-bit') && 'ubuntu-24.04-arm' || 'lite' }}
     permissions:
       contents: read
     needs:
@@ -338,7 +338,7 @@ jobs:
   # Required check looks at this so do not remove
   run-all-unit-tests:
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: lite
     name: Unit tests (matrix)
     permissions:
       contents: none

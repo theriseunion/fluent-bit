@@ -15,7 +15,7 @@ permissions:
 jobs:
   # Sanity check for compilation using older compiler on CentOS 7
   pr-compile-centos-7:
-    runs-on: ubuntu-latest
+    runs-on: lite
     timeout-minutes: 30
     steps:
     - name: Checkout Fluent Bit code

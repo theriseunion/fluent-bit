@@ -32,7 +32,7 @@ jobs:
   staging-release-version-check:
     name: Check staging release matches
     environment: release # required to get bucket name
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       major-version: ${{ steps.get_major_version.outputs.value }}
     permissions:
@@ -80,7 +80,7 @@ jobs:
   staging-release-validate-schema:
     name: Validate staged metadata against the release image
     needs: staging-release-version-check
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: release
     permissions:
       contents: read
@@ -137,7 +137,7 @@ jobs:
   staging-release-publish-schema:
     name: Publish and verify public configuration metadata
     needs: staging-release-validate-schema
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: release
     # The documented packages-server sync interval is one hour.
     timeout-minutes: 180
@@ -177,7 +177,7 @@ jobs:
 
   staging-release-generate-package-matrix:
     name: Get package matrix
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       deb-build-matrix: ${{ steps.get-matrix.outputs.deb-build-matrix }}
       rpm-build-matrix: ${{ steps.get-matrix.outputs.rpm-build-matrix }}
@@ -584,7 +584,7 @@ jobs:
   # Unfortunately skopeo currently does not support Cosign: https://github.com/containers/skopeo/issues/1533
   staging-release-images:
     name: Release ${{ matrix.tag }} Linux container images
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - staging-release-version-check
       - staging-release-publish-schema
@@ -653,7 +653,7 @@ jobs:
   # More recent build-push-actions may mean legacy format is not preserved so we provide arch-specific tags just in case
   staging-release-images-arch-specific-legacy-tags:
     name: Release ${{ matrix.arch }} legacy format Linux container images
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - staging-release-images
     environment: release
@@ -718,7 +718,7 @@ jobs:
     # Only update latest tags for 5.1 releases
     if: startsWith(github.event.inputs.version, '5.1')
     name: Release latest Linux container images
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - staging-release-images
       - staging-release-validate-schema
@@ -845,7 +845,7 @@ jobs:
   staging-release-images-sign:
     name: Sign container image manifests
     permissions: write-all
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: release
     needs:
       - staging-release-images
@@ -914,7 +914,7 @@ jobs:
       - staging-release-images-sign
     permissions:
       contents: none
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
@@ -941,7 +941,7 @@ jobs:
     name: Run package smoke tests
     permissions:
       contents: read
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: release
     needs:
       - staging-release-apt-packages
@@ -964,7 +964,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: release
     needs:
       - staging-release-images
@@ -989,7 +989,7 @@ jobs:
     permissions:
       contents: write
     environment: release
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Checkout release tooling
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1233,7 +1233,7 @@ jobs:
     permissions:
       contents: none
     environment: release
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Release 2.0 - not latest
         if: startsWith(inputs.version, '2.0')
@@ -1376,7 +1376,7 @@ jobs:
       contents: write
       pull-requests: write
     environment: release
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Release 2.0
         if: startsWith(inputs.version, '2.0')

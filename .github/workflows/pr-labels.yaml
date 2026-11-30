@@ -11,7 +11,7 @@ permissions:
 jobs:
   apply-default-labels:
     name: PR - apply default labels
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - uses: actions-ecosystem/action-add-labels@18f1af5e3544586314bbe15c0273249c770b2daf
         name: Label the PR with 'docs-required' by default.

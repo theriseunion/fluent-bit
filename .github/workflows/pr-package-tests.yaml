@@ -25,7 +25,7 @@ jobs:
       contains(github.event.pull_request.labels.*.name, 'ok-package-test') &&
       github.event.pull_request.head.repo.full_name == github.repository
     name: Get metadata to add to build
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       date: ${{ steps.date.outputs.date }}
     permissions:
@@ -67,7 +67,7 @@ jobs:
     name: PR - packages build matrix
     needs:
       - pr-package-test-build-get-meta
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       build-matrix: ${{ steps.set-matrix.outputs.build-matrix }}
     permissions:

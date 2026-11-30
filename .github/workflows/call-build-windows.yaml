@@ -49,7 +49,7 @@ jobs:
 
   call-build-windows-get-meta:
     name: Determine build info
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       contents: read
     outputs:
@@ -321,7 +321,7 @@ jobs:
     # The environment must be used that has access to any secrets required, even if passed in.
     # If passed in but not in the environment here you end up with an empty secret.
     environment: ${{ inputs.environment }}
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - call-build-windows-package
     permissions:
