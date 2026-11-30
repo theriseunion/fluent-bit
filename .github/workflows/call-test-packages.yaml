@@ -30,7 +30,7 @@ jobs:
     # installed and configured as per our documentation then verifies that the agent
     # is running at startup.
     name: ${{ matrix.distro }} package tests
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     env:
         AWS_URL: https://${{ secrets.bucket }}.s3.amazonaws.com

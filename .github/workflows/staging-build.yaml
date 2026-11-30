@@ -34,7 +34,7 @@ jobs:
   # It then provides this metadata for the other jobs to use.
   staging-build-get-meta:
     name: Get metadata to build
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       version: ${{ steps.formatted_version.outputs.replaced }}
     permissions:
@@ -96,7 +96,7 @@ jobs:
     needs:
       - staging-build-get-meta
       - staging-build-images
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: staging
     permissions:
       contents: read
@@ -130,7 +130,7 @@ jobs:
 
   staging-build-generate-matrix:
     name: Staging build matrix
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       build-matrix: ${{ steps.set-matrix.outputs.build-matrix }}
     permissions:

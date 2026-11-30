@@ -7,7 +7,7 @@ on:
 jobs:
   cleanup:
     name: PR - cleanup pr-${{ github.event.number }} images
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       # We may need a specific token here with `packages:admin` privileges which is not available to GITHUB_TOKEN
       packages: write

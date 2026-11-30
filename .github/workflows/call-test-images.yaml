@@ -44,7 +44,7 @@ jobs:
   call-test-images-cosign-verify:
     name: Cosign verification of container image
     environment: ${{ inputs.environment }}
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
@@ -74,7 +74,7 @@ jobs:
 
   call-test-images-container-architecture:
     name: ${{ matrix.arch }} image architecture verification
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     # Test as much as we can
     continue-on-error: true
@@ -125,7 +125,7 @@ jobs:
   call-test-images-container-smoke:
     # Ensure each architecture container runs up correctly with default configuration.
     name: ${{ matrix.arch }} smoke test for local container images
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     # No point running if the architecture is incorrect
     needs: [ call-test-images-container-architecture ]
@@ -179,7 +179,7 @@ jobs:
     # Testing helm chart deployment on KIND here.
     name: Helm chart test on KIND
     environment: ${{ inputs.environment }}
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

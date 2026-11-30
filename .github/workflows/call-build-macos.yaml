@@ -41,7 +41,7 @@ jobs:
     name: Extract any supporting metadata
     outputs:
       build-type: ${{ steps.determine-build-type.outputs.BUILD_TYPE }}
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: ${{ inputs.environment }}
     permissions:
       contents: read
@@ -119,7 +119,7 @@ jobs:
     # The environment must be used that has access to any secrets required, even if passed in.
     # If passed in but not in the environment here you end up with an empty secret.
     environment: ${{ inputs.environment }}
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - call-build-macos-package
     permissions:

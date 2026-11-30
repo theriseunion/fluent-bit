@@ -24,7 +24,7 @@ jobs:
   unstable-build-get-meta:
     if: github.repository_owner == 'fluent'
     name: Get metadata to add to build
-    runs-on: ubuntu-latest
+    runs-on: lite
     environment: unstable
     outputs:
       date: ${{ steps.date.outputs.date }}
@@ -104,7 +104,7 @@ jobs:
     name: unstable build matrix
     needs:
       - unstable-build-get-meta
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       build-matrix: ${{ steps.set-matrix.outputs.build-matrix }}
     environment: unstable
@@ -161,7 +161,7 @@ jobs:
   # We already detain all artefacts as build output so just capture for an unstable release.
   # We make all of these on a separate repo to prevent notification spam.
   unstable-release:
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - unstable-build-get-meta
       - unstable-build-images

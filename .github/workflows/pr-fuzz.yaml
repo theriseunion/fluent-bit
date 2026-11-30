@@ -8,7 +8,7 @@ on:
 jobs:
   fuzzing:
     name: PR - fuzzing test
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       contents: read
       security-events: write

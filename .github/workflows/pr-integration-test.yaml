@@ -35,7 +35,7 @@ jobs:
 
   pr-integration-test-build-complete:
     name: PR - integration build complete
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - pr-integration-test-build
     permissions:
@@ -69,7 +69,7 @@ jobs:
 
   pr-integration-test-run-integration-post-label:
     name: PR - integration test complete
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs:
       - pr-integration-test-run-integration
     if: needs.pr-integration-test-run-integration.result == 'success'

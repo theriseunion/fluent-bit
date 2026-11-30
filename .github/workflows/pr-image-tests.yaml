@@ -18,7 +18,7 @@ on:
 jobs:
     pr-image-tests-build-images:
       name: PR - Buildkit docker build test
-      runs-on: ubuntu-latest
+      runs-on: lite
       permissions:
         contents: read
         # We do not push and this allows simpler workflow running for forks too
@@ -72,7 +72,7 @@ jobs:
 
     pr-image-tests-classic-docker-build:
       name: PR - Classic docker build test
-      runs-on: ubuntu-latest
+      runs-on: lite
       permissions:
         contents: read
       steps:

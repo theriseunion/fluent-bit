@@ -37,7 +37,7 @@ on:
 jobs:
   call-run-terraform-setup:
     name: Run Terraform set up
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       packages: read
     outputs:
@@ -167,7 +167,7 @@ jobs:
       fail-fast: false
       matrix:
         k8s-release: [ 'v1.23.5', 'v1.22.7', 'v1.21.10' ]
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       contents: read
       packages: read
@@ -223,7 +223,7 @@ jobs:
     name: Run integration tests on cloud providers
     needs:
       - call-run-terraform-setup
-    runs-on: ubuntu-latest
+    runs-on: lite
     permissions:
       contents: read
     strategy:
